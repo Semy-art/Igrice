@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<title>Kamen Papir Makaze</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    margin-top: 40px;
+    background-color: #f4f4f4;
+}
+
+button {
+    font-size: 18px;
+    padding: 12px 20px;
+    margin: 8px;
+    cursor: pointer;
+}
+
+.ascii {
+    font-family: "Courier New", monospace;
+    font-size: 16px;
+    line-height: 1.2;
+    white-space: pre;
+    text-align: left;
+    display: inline-block;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+#rezultat {
+    font-size: 22px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 Kamen – Papir – Makaze</h1>
+<p>Izaberi potez:</p>
+
+<button onclick="igraj(0)">Kamen</button>
+<button onclick="igraj(1)">Papir</button>
+<button onclick="igraj(2)">Makaze</button>
+
+<pre id="prikaz" class="ascii"></pre>
+<div id="rezultat"></div>
+
+<script>
+const kamen = `
+    _______
+---'   ____)
+      (_____)
+      (_____)
+      (____)
+---.__(___)
+`;
+
+const papir = `
+    _______
+---'   ____)____
+          ______)
+          _______)
+         _______)
+---.__________)
+`;
+
+const makaze = `
+    _______
+---'   ____)____
+          ______)
+       __________)
+      (____)
+---.__(___)
+`;
+
+const lista = [kamen, papir, makaze];
+const imena = ["Kamen", "Papir", "Makaze"];
+
+function igraj(tvojIzbor) {
+
+    let pcIzbor = Math.floor(Math.random() * 3);
+
+    // Prikaz ASCII kao u Pythonu
+    document.getElementById("prikaz").textContent =
+        "TI:\n" + lista[tvojIzbor] +
+        "\nPC:\n" + lista[pcIzbor];
+
+    let poruka = "";
+
+    if (tvojIzbor === pcIzbor) {
+        poruka = "Izjednačeno!";
+    }
+    else if (
+        (tvojIzbor === 0 && pcIzbor === 2) ||
+        (tvojIzbor === 1 && pcIzbor === 0) ||
+        (tvojIzbor === 2 && pcIzbor === 1)
+    ) {
+        poruka = "Tvoja pobjeda!";
+    } else {
+        poruka = "PC je pobjedio!";
+    }
+
+    document.getElementById("rezultat").textContent =
+        imena[tvojIzbor] + " vs " + imena[pcIzbor] + " → " + poruka;
+}
+</script>
+
+</body>
+</html>
